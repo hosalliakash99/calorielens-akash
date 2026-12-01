@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#f97316" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ringGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+    <linearGradient id="flameGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="50%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="400" cy="400" r="380" fill="url(#bgGlow)"/>
+
+  <!-- Outer dashed calorie dial -->
+  <circle cx="400" cy="400" r="320" stroke="url(#ringGrad)" stroke-width="3" stroke-dasharray="14 10" opacity="0.45"/>
+  <circle cx="400" cy="400" r="275" stroke="#34d399" stroke-width="1.5" opacity="0.35"/>
+
+  <!-- AI Scanner Reticle Corners -->
+  <path d="M150 220 L150 150 L220 150" stroke="#34d399" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+  <path d="M580 150 L650 150 L650 220" stroke="#34d399" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+  <path d="M150 580 L150 650 L220 650" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+  <path d="M580 650 L650 650 L650 580" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Stylized Plate / Bowl -->
+  <circle cx="400" cy="400" r="210" stroke="url(#ringGrad)" stroke-width="10" opacity="0.5"/>
+  <circle cx="400" cy="400" r="170" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 8" opacity="0.35"/>
+
+  <!-- Central Calorie Flame Icon -->
+  <path d="M402 225 C438 272 482 315 482 380 C482 430 445 468 400 468 C355 468 318 430 318 380 C318 340 338 308 355 288 C356 312 368 326 382 330 C376 292 386 254 402 225 Z"
+        fill="url(#flameGrad)" opacity="0.72"/>
+  <path d="M402 315 C422 340 436 362 436 392 C436 418 420 436 400 436 C380 436 364 418 364 392 C364 370 377 346 402 315 Z"
+        fill="#fef08a" opacity="0.65"/>
+
+  <!-- Leaf / Nutrition Accent -->
+  <path d="M400 482 C448 482 486 452 496 416 C452 418 418 440 400 482 Z" fill="#10b981" opacity="0.65"/>
+  <path d="M400 482 C352 482 314 452 304 416 C348 418 382 440 400 482 Z" fill="#34d399" opacity="0.55"/>
+
+  <!-- Calorie & Collaboration Watermark Text -->
+  <text x="400" y="542" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="8" fill="#e2e8f0" opacity="0.45">KCAL • VISION AI</text>
+  <text x="400" y="578" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="5" fill="#34d399" opacity="0.5">IN COLLABORATION WITH AKASH</text>
+</svg>

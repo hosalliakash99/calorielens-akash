@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <defs>
+    <linearGradient id="logoRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="logoFlame" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="108" height="108" rx="28" fill="#0f172a" stroke="url(#logoRing)" stroke-width="5"/>
+  <path d="M24 38 L24 24 L38 24 M82 24 L96 24 L96 38 M24 82 L24 96 L38 96 M82 96 L96 96 L96 82" stroke="#34d399" stroke-width="4" stroke-linecap="round"/>
+  <path d="M61 27 C73 42 84 55 84 70 C84 84 73 94 60 94 C47 94 36 84 36 70 C36 59 42 50 47 44 C48 51 51 55 55 56 C53 45 56 35 61 27 Z" fill="url(#logoFlame)"/>
+  <circle cx="60" cy="73" r="10" fill="#fef08a" opacity="0.85"/>
+</svg>

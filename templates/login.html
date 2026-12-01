@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ app_name }} | {{ 'Create Account' if mode == 'register' else 'Login' }} — {{ collaboration_credit }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="calorie-bg-layer"></div>
+  <div class="calorie-bg-watermark" aria-hidden="true"></div>
+
+  <main class="auth-shell">
+    <section class="auth-hero">
+      <div class="brand-lockup">
+        <img src="{{ url_for('static', filename='images/brand_logo.svg') }}" alt="CalorieLens AI Logo" />
+        <div>
+          <span class="collab-pill">{{ collaboration_credit }}</span>
+          <h1 class="brand-title">{{ app_name }}</h1>
+        </div>
+      </div>
+
+      <h2>Smart Food Recognition, Calorie Estimation &amp; Diet Instructions</h2>
+      <p>
+        Create your personal account to analyze food images, track daily calories and macros,
+        monitor live graphs and BMI, and receive instant food instructions when your meal calories are more or less than your goal.
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-tile">
+          <strong>Personal Account &amp; Security</strong>
+          <span>Create your own profile with custom BMI metrics and hashed credentials.</span>
+        </div>
+        <div class="feature-tile">
+          <strong>More / Less Instructions</strong>
+          <span>Smart swaps &amp; portion control if high; healthy boosters if too low.</span>
+        </div>
+        <div class="feature-tile">
+          <strong>Interactive Analytics Graphs</strong>
+          <span>7-day calorie vs. target charts, macro breakdown &amp; BMI trend.</span>
+        </div>
+        <div class="feature-tile">
+          <strong>AI Food Recognition (800+ Foods)</strong>
+          <span>Identifies Indian &amp; global dishes with portion scaling &amp; calorie log.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-card">
+      <div class="auth-tabs">
+        <a href="{{ url_for('login') }}" class="{{ 'active' if mode == 'login' else '' }}">Sign In</a>
+        <a href="{{ url_for('register') }}" class="{{ 'active' if mode == 'register' else '' }}">Create Account</a>
+      </div>
+
+      {% if mode == 'login' and not has_users %}
+        <div class="info-banner">
+          New here? No accounts exist yet — click <a href="{{ url_for('register') }}">Create Account</a> to register your personal profile.
+        </div>
+      {% endif %}
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash-msg">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% if mode == 'login' %}
+      <form method="POST" action="{{ url_for('login') }}">
+        <div class="form-group">
+          <label for="username">Username or Email</label>
+          <input id="username" name="username" type="text" placeholder="Enter your username or email" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input id="password" name="password" type="password" placeholder="Enter your password" required autocomplete="current-password" />
+            <button type="button" class="toggle-pw" onclick="togglePassword('password', this)">Show</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In to Dashboard</button>
+      </form>
+
+      <div class="auth-switch-note">
+        Don't have an account yet? <a href="{{ url_for('register') }}">Create a new account</a>
+      </div>
+      {% else %}
+      <form method="POST" action="{{ url_for('register') }}">
+        <div class="control-row">
+          <div class="form-group">
+            <label for="reg-fullname">Full Name</label>
+            <input id="reg-fullname" name="full_name" type="text" placeholder="e.g. Akash Verma" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-username">Username</label>
+            <input id="reg-username" name="username" type="text" placeholder="e.g. akash_v" minlength="3" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-email">Email Address</label>
+          <input id="reg-email" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="control-row">
+          <div class="form-group">
+            <label for="reg-password">Password (min 6 chars)</label>
+            <div class="password-wrap">
+              <input id="reg-password" name="password" type="password" placeholder="Create password" minlength="6" required />
+              <button type="button" class="toggle-pw" onclick="togglePassword('reg-password', this)">Show</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="reg-confirm">Confirm Password</label>
+            <div class="password-wrap">
+              <input id="reg-confirm" name="confirm_password" type="password" placeholder="Repeat password" minlength="6" required />
+              <button type="button" class="toggle-pw" onclick="togglePassword('reg-confirm', this)">Show</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider">Your Initial Body &amp; BMI Profile</div>
+
+        <div class="triple-row">
+          <div class="form-group">
+            <label for="reg-weight">Weight (kg)</label>
+            <input id="reg-weight" name="weight_kg" type="number" step="0.1" value="68" min="25" max="250" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-height">Height (cm)</label>
+            <input id="reg-height" name="height_cm" type="number" step="0.5" value="172" min="100" max="240" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-age">Age</label>
+            <input id="reg-age" name="age" type="number" value="22" min="12" max="100" required />
+          </div>
+        </div>
+
+        <div class="triple-row">
+          <div class="form-group">
+            <label for="reg-gender">Gender</label>
+            <select id="reg-gender" name="gender">
+              <option value="male" selected>Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="reg-activity">Activity</label>
+            <select id="reg-activity" name="activity_level">
+              <option value="sedentary">Sedentary</option>
+              <option value="light">Light</option>
+              <option value="moderate" selected>Moderate</option>
+              <option value="active">Very Active</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="reg-goal">Goal</label>
+            <select id="reg-goal" name="goal">
+              <option value="lose">Lose Weight</option>
+              <option value="maintain" selected>Maintain</option>
+              <option value="gain">Gain Muscle</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Create My Account &amp; Open Dashboard</button>
+      </form>
+
+      <div class="auth-switch-note">
+        Already registered? <a href="{{ url_for('login') }}">Sign in to your account</a>
+      </div>
+      {% endif %}
+    </section>
+  </main>
+
+  <script>
+    function togglePassword(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      if (inp.type === "password") {
+        inp.type = "text";
+        btn.textContent = "Hide";
+      } else {
+        inp.type = "password";
+        btn.textContent = "Show";
+      }
+    }
+  </script>
+</body>
+</html>
